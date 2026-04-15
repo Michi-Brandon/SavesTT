@@ -1,0 +1,310 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ExperimentPage.css
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ep-bg:           #f0f4f8;
+  --ep-nav-bg:       #1a3a3a;
+  --ep-primary:      #2d7d6e;
+  --ep-primary-hover:#225f54;
+  --ep-card-bg:      #ffffff;
+  --ep-radius:       14px;
+  --ep-shadow:       0 4px 24px rgba(0,0,0,0.09);
+  --ep-transition:   0.18s ease;
+}
+
+.ep-page * { box-sizing: border-box; }
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.ep-page {
+  min-height: 100vh;
+  background: var(--ep-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Roboto', sans-serif;
+  padding-bottom: 3rem;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+.ep-nav {
+  width: 100%;
+  background: var(--ep-nav-bg);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+}
+
+.ep-nav__back {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  transition: background var(--ep-transition), border-color var(--ep-transition), transform var(--ep-transition);
+}
+.ep-nav__back:hover  { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); transform: translateX(-2px); }
+.ep-nav__back:active { transform: translateX(0) scale(0.97); }
+
+.ep-nav__title {
+  font-size: 0.9rem;
+  opacity: 0.82;
+}
+
+/* ── Journey Stepper ────────────────────────────────────────────────────── */
+.ep-stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  width: min(860px, 96vw);
+  margin: 2rem auto 0;
+  padding: 1.4rem 1.5rem;
+  background: var(--ep-card-bg);
+  border-radius: var(--ep-radius);
+  box-shadow: var(--ep-shadow);
+}
+
+.ep-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.ep-step__circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2.5px solid #d0dbe7;
+  background: #f0f4f8;
+  color: #90a4ae;
+  transition: background var(--ep-transition), border-color var(--ep-transition), color var(--ep-transition);
+  flex-shrink: 0;
+}
+
+.ep-step__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #90a4ae;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  transition: color var(--ep-transition);
+}
+
+/* Paso completado */
+.ep-step--done .ep-step__circle {
+  background: var(--ep-primary);
+  border-color: var(--ep-primary);
+  color: #fff;
+}
+.ep-step--done .ep-step__label { color: var(--ep-primary); }
+
+/* Paso activo */
+.ep-step--active .ep-step__circle {
+  background: #fff;
+  border-color: var(--ep-primary);
+  color: var(--ep-primary);
+  box-shadow: 0 0 0 4px rgba(45,125,110,0.15);
+  animation: epPulse 2s ease-in-out infinite;
+}
+.ep-step--active .ep-step__label { color: var(--ep-primary); font-weight: 700; }
+
+@keyframes epPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(45,125,110,0.15); }
+  50%       { box-shadow: 0 0 0 8px rgba(45,125,110,0.08); }
+}
+
+/* Paso bloqueado */
+.ep-step--locked .ep-step__circle { font-size: 0.85rem; }
+
+/* Línea conectora */
+.ep-step__line {
+  flex: 1;
+  height: 2.5px;
+  background: var(--ep-primary);
+  margin-top: 19px; /* centra con el círculo */
+  min-width: 16px;
+  border-radius: 2px;
+  transition: background var(--ep-transition);
+}
+.ep-step__line--locked {
+  background: #d0dbe7;
+  background-image: repeating-linear-gradient(
+    90deg, #d0dbe7 0, #d0dbe7 6px, transparent 6px, transparent 12px
+  );
+}
+
+/* ── Banner motivacional ────────────────────────────────────────────────── */
+.ep-banner {
+  width: min(860px, 96vw);
+  background: #e8f5e9;
+  border: 1.5px solid #43a047;
+  color: #2e7d32;
+  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1rem;
+  animation: epBannerIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes epBannerIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Personaje lector ───────────────────────────────────────────────────── */
+.ep-character-wrap {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 101;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+}
+.ep-character-wrap--reading {
+  transform: scale(1.15) translateY(-6px);
+}
+.ep-character-img {
+  height: 200px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(45,125,110,0.40));
+  animation: epCharBob 1.8s ease-in-out infinite;
+}
+@keyframes epCharBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+
+/* ── Tarjeta principal ──────────────────────────────────────────────────── */
+.ep-card {
+  width: min(860px, 96vw);
+  background: var(--ep-card-bg);
+  border-radius: var(--ep-radius);
+  box-shadow: var(--ep-shadow);
+  padding: 2rem 2.25rem;
+  margin-top: 1.25rem;
+}
+
+.ep-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ep-card__title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1a2d3a;
+  margin: 0;
+}
+
+/* ── Botón escuchar ─────────────────────────────────────────────────────── */
+.ep-btn-speak {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1.5px solid var(--ep-primary);
+  color: var(--ep-primary);
+  border-radius: 8px;
+  padding: 0.48rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--ep-transition), color var(--ep-transition), transform var(--ep-transition);
+}
+.ep-btn-speak:hover:not(:disabled) { background: var(--ep-primary); color: #fff; transform: translateY(-1px); }
+.ep-btn-speak:active:not(:disabled) { transform: scale(0.97); }
+.ep-btn-speak--active { background: var(--ep-primary); color: #fff; }
+.ep-btn-speak:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── Instrucciones ──────────────────────────────────────────────────────── */
+.ep-instructions { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2rem; }
+
+.ep-instructions__heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ep-primary);
+  margin: 0.75rem 0 0.15rem;
+  border-left: 3px solid var(--ep-primary);
+  padding-left: 0.6rem;
+}
+
+.ep-instructions__text {
+  font-size: 0.97rem;
+  color: #37474f;
+  line-height: 1.65;
+  margin: 0;
+  padding-left: 0.5rem;
+}
+
+/* ── Botones de acción ──────────────────────────────────────────────────── */
+.ep-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eef2f6;
+}
+
+.ep-btn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.72rem 1.4rem;
+  transition: background var(--ep-transition), transform var(--ep-transition), box-shadow var(--ep-transition), opacity var(--ep-transition);
+}
+.ep-btn:active:not(:disabled) { transform: scale(0.97); }
+
+.ep-btn--primary {
+  background: var(--ep-primary);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(45,125,110,0.25);
+}
+.ep-btn--primary:hover:not(:disabled) {
+  background: var(--ep-primary-hover);
+  box-shadow: 0 5px 16px rgba(45,125,110,0.38);
+  transform: translateY(-1px);
+}
+.ep-btn--primary:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
+
+.ep-btn--secondary {
+  background: #eceff1;
+  color: #37474f;
+}
+.ep-btn--secondary:hover { background: #cfd8dc; transform: translateY(-1px); }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .ep-stepper { padding: 1rem 0.75rem; gap: 0; }
+  .ep-step__label { font-size: 0.62rem; }
+  .ep-step__circle { width: 34px; height: 34px; font-size: 0.85rem; }
+  .ep-step__line { margin-top: 15px; }
+  .ep-card { padding: 1.25rem 1rem; }
+  .ep-card__title { font-size: 1.3rem; }
+  .ep-actions { flex-direction: column; }
+  .ep-btn { width: 100%; }
+  .ep-nav__title { display: none; }
+}

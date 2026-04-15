@@ -1,0 +1,134 @@
+
+@font-face {
+  font-family: 'BobbyJones';
+  src: url('./fonts/BobbyJonesSoft.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal; 
+}
+
+@font-face {
+  font-family: 'RobotoRegular';
+  src: url('./fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal; 
+}
+
+h1, h2, h3, .title, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6, button , .btn-back, .btn{
+  font-family: 'BobbyJones' !important;
+  color: #764652 ;
+}
+body{
+  font-family: 'RobotoRegular' !important;
+  color: #ffffff;
+}
+form label, p{
+  font-family: 'RobotoRegular' !important;
+  color:#000000;
+}
+
+.page-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  align-items: center;
+
+}
+
+body {
+  color: #ffffff;
+  background: url('./media/canva.png') no-repeat center center;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+}
+
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms ease-in;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.btn-back {
+  z-index: 0;
+  background-color: #936570;
+  width: fit-content;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.5rem;
+  cursor: pointer;
+  font-size: 1.8rem;
+  margin-left: 0.5rem;
+}
+
+.btn-back:hover{
+  color:white;  
+  background-color: #D29EAA;
+
+}
+
+
+nav {
+  background-color: #5a8885cc;
+  margin-top: 0;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  height: 96px;
+  display: flex; /* Utilizamos flexbox para organizar el contenido */
+  justify-content: space-between; /* Asegura que los elementos se distribuyan correctamente */
+  align-items: center; /* Centra los elementos verticalmente */
+  
+  position: relative; /* Asegura que el contenido dentro del navbar no se salga */
+}
+
+.btn{
+background-color: #74A29F !important;
+color: white !important;
+}
+
+.btn:hover{
+background-color: #5A8885 !important;
+color:white !important;
+
+}
+/* Añadir animaciones de entrada/salida para experimentos */
+.fade-enter {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.fade-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 500ms ease-in-out, transform 500ms ease-in-out;
+}
+.fade-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+.fade-exit-active {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 500ms ease-in-out, transform 500ms ease-in-out;
+}
+
+.btn-back-svg{
+  max-height: 6rem;
+  border-radius: 100%;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+  filter: brightness(0) saturate(100%) invert(46%) sepia(10%) saturate(1377%) hue-rotate(295deg) brightness(89%) contrast(82%);
+}
+.btn-back-svg:hover{
+  filter: brightness(0) saturate(100%) invert(78%) sepia(4%) saturate(2978%) hue-rotate(299deg) brightness(94%) contrast(73%);
+}

@@ -1,0 +1,55 @@
+
+  
+  .delete-course-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ddd;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .delete-course-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .delete-course-container .form-group {
+    margin-bottom: 1rem;
+  }
+  
+  .delete-course-container .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .delete-course-container .form-group select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
+    font-size: 2rem;
+  }
+  
+  .delete-course-container .form-buttons {
+    display: flex;
+    justify-content: center;
+
+  }
+  
+  .delete-course-container .btn {
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 2rem;
+  }
+  
+  .delete-course-container .error-message {
+    color: red;
+    margin-bottom: 1rem;
+  }
+  

@@ -1,0 +1,11 @@
+c0: 1
+c1: 2
+frame_width: 1280
+frame_height: 720
+mono_calibration_frames: 10
+stereo_calibration_frames: 10
+view_resize: 2
+checkerboard_box_size_scale : 2.5
+checkerboard_rows: 7
+checkerboard_columns: 9 
+cooldown: 90

@@ -1,0 +1,6 @@
+Correr Backend
+
+C:\Users\GOLDEN GAMERS\Desktop\TT ALL\NewTT1Code\a-darle-atomos\Backend> npm run dev
+
+Correr Frontend
+

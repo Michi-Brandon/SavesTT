@@ -1,0 +1,78 @@
+
+Ejecutar Calibracion.
+PS C:\Users\GOLDEN GAMERS\Desktop\TT ALL\NewTT1Code\a-darle-atomos\Manos\handpose3d> .\.venv\Scripts\Activate.ps1
+cd calib
+python calib.py calibration_settings.yaml
+
+Ejecutar Terminal 1 para Unity
+PS C:\Users\GOLDEN GAMERS\Desktop\TT ALL\NewTT1Code\a-darle-atomos\Manos\handpose3d> .\.venv\Scripts\Activate.ps1
+python wsserver.py
+
+Ejecutar Terminal 2 para Unity
+PS C:\Users\GOLDEN GAMERS\Desktop\TT ALL\NewTT1Code\a-darle-atomos\Manos\handpose3d> .\.venv\Scripts\Activate.ps1
+python handpose3d.py 1 2
+
+desde Calib con .venv
+
+@'
+import cv2, yaml
+
+cfg = yaml.safe_load(open("calibration_settings.yaml", "r", encoding="utf-8"))
+c0, c1 = cfg["c0"], cfg["c1"]
+
+cap0 = cv2.VideoCapture(c0, cv2.CAP_MSMF)  # o cv2.VideoCapture(c0)
+cap1 = cv2.VideoCapture(c1, cv2.CAP_MSMF)  # o cv2.VideoCapture(c1)
+
+if not cap0.isOpened() or not cap1.isOpened():
+    print(f"No se pudieron abrir ambas cámaras: c0={c0}, c1={c1}")
+    raise SystemExit(1)
+
+while True:
+    ok0, f0 = cap0.read()
+    ok1, f1 = cap1.read()
+    if not ok0 or not ok1:
+        print("Error leyendo frames.")
+        break
+
+    cv2.imshow(f"cam_{c0}", f0)
+    cv2.imshow(f"cam_{c1}", f1)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap0.release()
+cap1.release()
+cv2.destroyAllWindows()
+'@ | python -
+
+
+Preview simple para alinear ambas camaras antes de calibrar:
+PS C:\Users\GOLDEN GAMERS\Desktop\TT ALL\NewTT1Code\a-darle-atomos\Manos\handpose3d\calib> ..\.venv\Scripts\Activate.ps1
+python preview_two_cams.py
+
+Controles:
+- q o ESC: salir
+- g: mostrar u ocultar grilla
+- m: activar espejo
+- espacio: guardar captura
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

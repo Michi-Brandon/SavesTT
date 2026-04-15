@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AdditionalContentPage.css
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --acp-bg:       #f0f4f8;
+  --acp-nav-bg:   #1a3a3a;
+  --acp-primary:  #2d7d6e;
+  --acp-primary-hover: #225f54;
+  --acp-card-bg:  #ffffff;
+  --acp-radius:   14px;
+  --acp-shadow:   0 4px 24px rgba(0,0,0,0.09);
+  --acp-transition: 0.18s ease;
+}
+
+.acp-page * { box-sizing: border-box; }
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.acp-page {
+  min-height: 100vh;
+  background: var(--acp-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Roboto', sans-serif;
+  padding-bottom: 3rem;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+.acp-nav {
+  width: 100%;
+  background: var(--acp-nav-bg);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+}
+
+.acp-nav__back {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  transition: background var(--acp-transition), border-color var(--acp-transition), transform var(--acp-transition);
+  white-space: nowrap;
+}
+.acp-nav__back:hover  { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); transform: translateX(-2px); }
+.acp-nav__back:active { transform: translateX(0) scale(0.97); }
+
+.acp-nav__title {
+  font-size: 0.9rem;
+  opacity: 0.82;
+}
+
+/* ── Contenido central ──────────────────────────────────────────────────── */
+.acp-content {
+  width: min(1100px, 96vw);
+  padding-top: 2rem;
+}
+
+.acp-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a2d3a;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* ── Grid de cards ───────────────────────────────────────────────────────── */
+.acp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.acp-card {
+  background: var(--acp-card-bg);
+  border-radius: var(--acp-radius);
+  box-shadow: var(--acp-shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 2px solid transparent;
+  transition: border-color var(--acp-transition), box-shadow var(--acp-transition), transform var(--acp-transition);
+
+  /* Animación progresiva de entrada */
+  animation: acpSlideUp 0.45s ease both;
+}
+
+@keyframes acpSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.acp-card--reading {
+  border-color: var(--acp-primary);
+  box-shadow: 0 6px 28px rgba(45,125,110,0.22);
+  transform: translateY(-3px);
+}
+
+/* ── Badge ───────────────────────────────────────────────────────────────── */
+.acp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: 20px;
+  align-self: flex-start;
+  letter-spacing: 0.03em;
+}
+
+/* ── Imagen de la card ──────────────────────────────────────────────────── */
+.acp-card__img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  display: block;
+}
+
+/* ── Texto de la card ───────────────────────────────────────────────────── */
+.acp-card__text {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #37474f;
+  margin: 0;
+  flex: 1;
+}
+
+/* ── Botón escuchar ─────────────────────────────────────────────────────── */
+.acp-btn-speak {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1.5px solid var(--acp-primary);
+  color: var(--acp-primary);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--acp-transition), color var(--acp-transition), transform var(--acp-transition);
+  align-self: flex-start;
+}
+.acp-btn-speak:hover:not(:disabled) {
+  background: var(--acp-primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.acp-btn-speak:active:not(:disabled) { transform: scale(0.97); }
+.acp-btn-speak--active {
+  background: var(--acp-primary);
+  color: #fff;
+}
+.acp-btn-speak:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Personaje lector (igual que GamifiedQuizPage) ──────────────────────── */
+.acp-character-wrap {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 101;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.acp-character-wrap--reading {
+  transform: scale(1.15) translateY(-6px);
+}
+.acp-character-img {
+  height: 200px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(45,125,110,0.40));
+  animation: acpCharBob 1.8s ease-in-out infinite;
+}
+@keyframes acpCharBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+
+/* ── Sección celebración ─────────────────────────────────────────────────── */
+.acp-celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--acp-card-bg);
+  border-radius: var(--acp-radius);
+  box-shadow: var(--acp-shadow);
+  animation: acpSlideUp 0.45s 0.45s ease both;
+}
+
+.acp-celebration__img {
+  height: 130px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(255,193,7,0.35));
+  animation: acpCelebPop 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes acpCelebPop {
+  0%   { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+  70%  { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.acp-celebration__msg {
+  font-size: 1rem;
+  color: #546e7a;
+  line-height: 1.6;
+  margin: 0;
+}
+.acp-celebration__msg strong { color: #1a2d3a; }
+
+.acp-btn-lab {
+  background: var(--acp-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.72rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(45,125,110,0.30);
+  transition: background var(--acp-transition), transform var(--acp-transition), box-shadow var(--acp-transition);
+}
+.acp-btn-lab:hover  { background: var(--acp-primary-hover); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(45,125,110,0.40); }
+.acp-btn-lab:active { transform: scale(0.97); }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .acp-grid { grid-template-columns: 1fr; }
+  .acp-title { font-size: 1.5rem; }
+  .acp-nav__title { display: none; }
+}

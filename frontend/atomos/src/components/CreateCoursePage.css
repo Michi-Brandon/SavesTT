@@ -1,0 +1,61 @@
+
+  .create-course-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ddd;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .create-course-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+
+  }
+  
+  .create-course-container .form-group {
+    margin-bottom: 1rem;
+    display: flex;
+
+  }
+  
+  .create-course-container .form-group label {
+    display: grid;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    justify-content: start;
+    align-items: center;
+  }
+  
+  .create-course-container .form-group input,
+  .create-course-container .form-group textarea {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
+    font-size: 2rem;
+  }
+  
+  .create-course-container  .error-message {
+    color: red;
+    margin-bottom: 1rem;
+  }
+  
+  .create-course-container .form-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    gap: 1rem; /* Agrega espacio entre los botones */
+  }
+  
+  .create-course-container .btn {
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 2rem; /* Agranda la fuente de los botones */
+  }
+
+  
